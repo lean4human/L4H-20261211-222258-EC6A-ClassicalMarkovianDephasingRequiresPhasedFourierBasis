@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite system dimension $d\\ge 3$, consider a pure dephasing protocol with a fixed ordered orthonormal dephasing basis $\\{\\lvert e_j\\rangle\\}_{j=0}^{d-1}$, an initial system state diagonal in that basis, and the same rank-one projective measurement $\\{\\lvert m_x\\rangle\\langle m_x\\rvert\\}_{x=0}^{d-1}$ at every intervention. Suppose the process is Markovian in the dephasing-tensor sense below and its joint measurement statistics are Kolmogorov-consistent at every order and genuinely time dependent.",
+      "id": "protocol-domain",
+      "lean_fragment": "  ∀ (d : ℕ), 2 < d →\n  ∀ (Bath : Type) [NormedAddCommGroup Bath] [InnerProductSpace ℂ Bath]\n    [CompleteSpace Bath]\n    (bathVector : Bath)\n    (U : Fin d → ℝ → ℝ → LinearIsometryEquiv ℂ Bath Bath)\n    (weights : Fin d → ℝ) (measurement : Matrix.unitaryGroup (Fin d) ℂ) (t0 : ℝ),\n    let ordered : List ℝ → Prop := fun times =>\n      (t0 :: times).Pairwise (fun earlier later => earlier ≤ later)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bath is any complex Hilbert space with a density operator $\\sigma$. At real time $t_0$ the state is a product, with system state $\\rho=\\sum_j p_j\\lvert e_j\\rangle\\langle e_j\\rvert$, $p_j\\ge 0$, and $\\sum_j p_j=1$. This includes the maximally mixed diagonal state.",
+      "id": "initial-product-state",
+      "lean_fragment": "    ‖bathVector‖ = 1 →\n    (∀ j, 0 ≤ weights j) → Finset.univ.sum weights = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The free joint evolution is $U_{t,s}=\\sum_j\\lvert e_j\\rangle\\langle e_j\\rvert\\otimes U^j_{t,s}$, where the bath blocks are strongly continuous unitary propagators with identity at equal times and composition on ordered times. For a time-independent block Hamiltonian, $U^j_{t,s}=e^{-i(t-s)H_j}$ with $H_j$ self-adjoint.",
+      "id": "controlled-dynamics",
+      "lean_fragment": "    (∀ (j : Fin d) (v : Bath), ContinuousOn (fun ts : ℝ × ℝ => U j ts.1 ts.2 v)\n      {ts | t0 ≤ ts.2 ∧ ts.2 ≤ ts.1}) →\n    (∀ (j : Fin d) (t : ℝ) (v : Bath), t0 ≤ t → U j t t v = v) →\n    (∀ (j : Fin d) (r s t : ℝ) (v : Bath), t0 ≤ r → r ≤ s → s ≤ t →\n      U j t r v = U j t s (U j s r v)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For any number of measurements, times $t_0\\le t_1\\le\\cdots\\le t_n$, and outcomes $x_1,\\ldots,x_n$, use the retained bath throughout. Equation Two gives the joint probability by Lüders updates:\n$$\nR_0=\\rho\\otimes\\sigma,\\qquad\nQ_x=\\lvert m_x\\rangle\\langle m_x\\rvert\\otimes I_B,\\qquad\nR_k=Q_{x_k}U_{t_k,t_{k-1}}R_{k-1}U_{t_k,t_{k-1}}^\\dagger Q_{x_k},\n\\qquad P_n=\\operatorname{Tr}(R_n).\n$$",
+      "id": "joint-luders-law",
+      "lean_fragment": "    let projector : Fin d → Fin d → Fin d → ℂ := fun outcome i j =>\n      measurement.val i outcome * star (measurement.val j outcome)\n    let measureStep := fun (state : ℝ × (Fin d → Bath)) (event : ℝ × Fin d) =>\n      let (previous, components) := state\n      let (time, outcome) := event\n      (time, fun i : Fin d => Finset.univ.sum (fun j : Fin d =>\n        projector outcome i j • U j time previous (components j)))\n    let probability : List (ℝ × Fin d) → ℝ := fun history =>\n      Finset.univ.sum (fun start : Fin d =>\n        let initial : Fin d → Bath := fun j => if j = start then bathVector else 0\n        let components := (history.foldl measureStep (t0, initial)).2\n        weights start * Finset.univ.sum (fun j : Fin d => ‖components j‖ ^ 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Markovianity here is the factorization in Equation Fourteen. For every order $n\\ge 1$, every such ordered time sequence, and every pair of index histories $j_1,\\ldots,j_n$ and $\\ell_1,\\ldots,\\ell_n$, require\n$$\n\\begin{aligned}\n&\\operatorname{Tr}\\!\\left(\n U^{j_n}_{t_n,t_{n-1}}\\cdots U^{j_1}_{t_1,t_0}\\,\n \\sigma\\,(U^{\\ell_1}_{t_1,t_0})^\\dagger\\cdots(U^{\\ell_n}_{t_n,t_{n-1}})^\\dagger\n \\right) \\\\\n&\\hspace{2em}=\\prod_{k=1}^{n}\n \\operatorname{Tr}\\!\\left(U^{j_k}_{t_k,t_{k-1}}\\sigma\n     (U^{\\ell_k}_{t_k,t_{k-1}})^\\dagger\\right).\n\\end{aligned}\n$$",
+      "id": "tensor-markovianity",
+      "lean_fragment": "    let starts : ℝ × Bath × Bath × ℂ := (t0, bathVector, bathVector, 1)\n    let tensorStep := fun (state : ℝ × Bath × Bath × ℂ) (event : ℝ × Fin d × Fin d) =>\n      let (previous, ket, bra, product) := state\n      let (time, j, ell) := event\n      let forward := U j time previous\n      let backward := U ell time previous\n      (time, forward ket, backward bra,\n        product * inner ℂ (backward bathVector) (forward bathVector))\n    let markovian : Prop :=\n      ∀ history : List (ℝ × Fin d × Fin d), ordered (history.map Prod.fst) →\n        let (_, ket, bra, product) := history.foldl tensorStep starts\n        inner ℂ bra ket = product",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All-order classicality means that for every nonempty ordered schedule, every measurement position and all remaining outcomes, summing $P_n$ over the outcome at that position equals the probability with the entire intervention at that position deleted. The empty history has probability one.",
+      "id": "deletion-consistency",
+      "lean_fragment": "    let classical : Prop :=\n      ∀ (before after : List (ℝ × Fin d)) (time : ℝ),\n        ordered (before.map Prod.fst ++ [time] ++ after.map Prod.fst) →\n        Finset.univ.sum (fun outcome : Fin d =>\n          probability (before ++ [(time, outcome)] ++ after)) =\n          probability (before ++ after)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genuine time dependence means that some two ordered time schedules at the same order, for the same outcome sequence, give different probabilities.",
+      "id": "genuine-time-dependence",
+      "lean_fragment": "    let timeDependent : Prop :=\n      ∃ first second : List (ℝ × Fin d),\n        ordered (first.map Prod.fst) ∧ ordered (second.map Prod.fst) ∧\n        first.map Prod.snd = second.map Prod.snd ∧ probability first ≠ probability second",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the measurement belong to the phase-modified Fourier family of Equation Thirty-Two? Equivalently, must there exist real phases $\\varphi_j,\\theta_x$ and a permutation $\\pi$ of the outcomes such that for every $x$,\n$$\n\\lvert m_x\\rangle\n=\\frac{e^{i\\theta_x}}{\\sqrt d}\\sum_{j=0}^{d-1}\\omega^{j\\pi(x)}e^{i\\varphi_j}\\lvert e_j\\rangle,\n\\qquad\n\\omega=e^{2\\pi i/d} .\n$$\nHere the $\\theta_x$ and $\\pi$ account for global phases and labels of the same projectors.",
+      "id": "fourier-necessity",
+      "lean_fragment": "    markovian → classical → timeDependent →\n    ∃ (rowPhase columnPhase : Fin d → ℝ) (relabel : Equiv.Perm (Fin d)),\n      ∀ j x,\n        measurement.val j x =\n          (1 / (Real.sqrt (d : ℝ) : ℂ)) *\n            Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ)) ^\n              (j.val * (relabel x).val) *\n            Complex.exp (Complex.I * (rowPhase j : ℂ)) *\n            Complex.exp (Complex.I * (columnPhase x : ℂ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3217f90b995d82b8ecd2edc6b048610b8580648d",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses a necessity implication for finite systems with at least three levels. It uses the complete factorization of the dephasing tensor and deletion consistency at every order, and identifies the phase-modified Fourier measurements up to outcome labels and phases.",
+      "credit": "Davide Lonigro and Dariusz Chruściński posed the qudit necessity conjecture in the conclusion of their 2022 paper. Their Proposition Four dot Two proves sufficiency under the additional common real dephasing factor condition.",
+      "motivation": "Repeated sharp measurements can produce an apparently classical time series even when the underlying dynamics acts on a quantum system. The conjecture asks whether full consistency and genuine time dependence force a particular measurement family for Markovian dephasing.",
+      "statement": "For every finite system dimension $d\\ge 3$, consider a pure dephasing protocol with a fixed ordered orthonormal dephasing basis $\\{\\lvert e_j\\rangle\\}_{j=0}^{d-1}$, an initial system state diagonal in that basis, and the same rank-one projective measurement $\\{\\lvert m_x\\rangle\\langle m_x\\rvert\\}_{x=0}^{d-1}$ at every intervention. Suppose the process is Markovian in the dephasing-tensor sense below and its joint measurement statistics are Kolmogorov-consistent at every order and genuinely time dependent.\n\nMust the measurement belong to the phase-modified Fourier family of Equation Thirty-Two? Equivalently, must there exist real phases $\\varphi_j,\\theta_x$ and a permutation $\\pi$ of the outcomes such that for every $x$,\n$$\n\\lvert m_x\\rangle\n=\\frac{e^{i\\theta_x}}{\\sqrt d}\\sum_{j=0}^{d-1}\\omega^{j\\pi(x)}e^{i\\varphi_j}\\lvert e_j\\rangle,\n\\qquad\n\\omega=e^{2\\pi i/d} .\n$$\nHere the $\\theta_x$ and $\\pi$ account for global phases and labels of the same projectors.",
+      "title": "Must classical Markovian qudit dephasing use a phased Fourier measurement?"
+    },
+    "zh": {
+      "contribution": "目标把有限多能级系统的必要性方向写成明确的蕴含。假设涵盖退相干张量的全阶因子化以及删除任意一次干预的一致性。结论给出带相位的傅里叶测量族，并容许结果重标号和测量向量的整体相位选择。",
+      "credit": "达维德·洛尼格罗与达留什·赫鲁希尼（Davide Lonigro 与 Dariusz Chruściński）在二〇二二年论文的结论中提出这一多能级必要性猜想。原论文命题四点二在共同的实退相干因子条件下给出充分性。",
+      "motivation": "对量子系统反复做锐测量时，得到的多时刻统计可能与经典随机过程一致。该猜想询问，若马尔可夫退相干的测量统计在全阶保持一致并确实随时间变化，测量基是否只能取特定的一族。",
+      "statement": "对任意有限系统维数 $d\\ge 3$，考虑纯退相干协议。固定有序的退相干正交归一基 $\\{\\lvert e_j\\rangle\\}_{j=0}^{d-1}$，取在该基下对角的系统初态，并在每次干预时使用同一个秩一投影测量 $\\{\\lvert m_x\\rangle\\langle m_x\\rvert\\}_{x=0}^{d-1}$。设过程满足下文退相干张量意义下的马尔可夫性，且联合测量统计在任意阶都满足柯尔莫哥洛夫一致性，并且确实随时间变化。\n\n测量是否必须属于第三十二式的带相位傅里叶族？等价地，是否必存在实相位 $\\varphi_j,\\theta_x$ 和结果排列 $\\pi$，使下式对每个 $x$ 都成立？\n$$\n\\lvert m_x\\rangle\n=\\frac{e^{i\\theta_x}}{\\sqrt d}\\sum_{j=0}^{d-1}\\omega^{j\\pi(x)}e^{i\\varphi_j}\\lvert e_j\\rangle,\n\\qquad\n\\omega=e^{2\\pi i/d} .\n$$\n其中 $\\theta_x$ 和 $\\pi$ 允许为同一组投影选择整体相位和结果标号。",
+      "title": "全阶经典的马尔可夫量子多能级退相干是否必须采用带相位的傅里叶测量？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-222258-EC6A-ClassicalMarkovianDephasingRequiresPhasedFourierBasis",
+  "review_scope": {
+    "boundary_cases": "The initial time, repeated times, singleton schedules, empty reduced histories, zero diagonal weights and the maximally mixed diagonal preparation are all represented.",
+    "correspondence": {
+      "conclusion": "The specified measurement is in the phase-modified Fourier family of the ordered dephasing basis, with outcome relabelling and freedom of overall phase for each measurement vector.",
+      "correspondence": "The Lean target uses finite system coordinates, a unitary matrix of measurement vectors and a purified bath. Chronological list folds represent the tensor factors and the joint Lüders probabilities. The consequent compares each coefficient with the Fourier formula.",
+      "definitions": "Equations Two and Three define the joint Lüders law and intervention deletion. Equations Nine, Ten and Fourteen give the controlled blocks and tensor regression. Equation Thirty-Two specifies the Fourier family.",
+      "hypotheses": "Fix each finite system of dimension at least three, a diagonal system state and an initially uncorrelated bath. Use a fixed rank one measurement, strongly continuous unitary blocks, all-order tensor factorization, all-order deletion consistency and genuine time dependence.",
+      "reviewer": "site-review-cuT6oVxZWjA7pwnbdXKXZ58Lq0-ZW9ZgaeKJic1Bs4w",
+      "scope": "The source conjecture is read at the propagator level contemplated in the first footnote on page two. This includes the autonomous block Hamiltonian setting used in Sections Two and Four. The source attribution is the Markovian necessity sentence on page seventeen.",
+      "source_statement": "The conclusions on page seventeen explicitly conjecture the qudit analogue of the necessary choice of the unbiased family in Equation Thirty-Two in the genuinely time-dependent and fully classical Markovian case."
+    },
+    "dependencies": "The target imports Mathlib. Mathematical correspondence uses the ordered block propagation law, preservation of joint traces under bath purification, and the rotational phase and relabelling freedom of rank one projectors.",
+    "domains": "The system dimension is finite and at least three. The bath may be infinite dimensional. Each admissible initial time, diagonal system state, environment density operator, and fixed rank one projective measurement is covered.",
+    "nonvacuity": "The hypotheses admit the simple necessary boundary checks of the source law and preserve its physical bath class. The paper identifies settings for full tensor regression and gives a conditional full-classicality result with time dependence visible in its two-time law.",
+    "preparer": "site-publication-3217f90b995d82b8ecd2edc6b048610b8580648d",
+    "reviewer": "site-review-cuT6oVxZWjA7pwnbdXKXZ58Lq0-ZW9ZgaeKJic1Bs4w",
+    "source_sha256": "8123efb9baabcdc2afbc1401850a7691d9f7f189f015d7d58be3a9c99894fa2a",
+    "target_digest": "7ee64eaf7f7d62221ee6dcd838c935c7e786e26c0f4f5e54ebc29432a732307b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Davide Lonigro",
+      "Dariusz Chruściński"
+    ],
+    "locator": "Section Five, page seventeen, the paragraph beginning These results reveal a key difference between Markovian and non-Markovian dephasing processes, through the sentence conjecturing necessity in the qudit case.",
+    "path": "README.md",
+    "prior_credit": "Lonigro and Chruściński posed the qudit necessity conjecture. Their Proposition Four dot Two proves classicality for the stated Fourier measurements under an additional common real dephasing factor condition.",
+    "revision": "3217f90b995d82b8ecd2edc6b048610b8580648d",
+    "sha256": "8123efb9baabcdc2afbc1401850a7691d9f7f189f015d7d58be3a9c99894fa2a"
+  },
+  "source_digest": "8123efb9baabcdc2afbc1401850a7691d9f7f189f015d7d58be3a9c99894fa2a",
+  "sources": {
+    "README.md": {
+      "sha256": "8123efb9baabcdc2afbc1401850a7691d9f7f189f015d7d58be3a9c99894fa2a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 2 < d →\n  ∀ (Bath : Type) [NormedAddCommGroup Bath] [InnerProductSpace ℂ Bath]\n    [CompleteSpace Bath]\n    (bathVector : Bath)\n    (U : Fin d → ℝ → ℝ → LinearIsometryEquiv ℂ Bath Bath)\n    (weights : Fin d → ℝ) (measurement : Matrix.unitaryGroup (Fin d) ℂ) (t0 : ℝ),\n    let ordered : List ℝ → Prop := fun times =>\n      (t0 :: times).Pairwise (fun earlier later => earlier ≤ later)\n    let starts : ℝ × Bath × Bath × ℂ := (t0, bathVector, bathVector, 1)\n    let tensorStep := fun (state : ℝ × Bath × Bath × ℂ) (event : ℝ × Fin d × Fin d) =>\n      let (previous, ket, bra, product) := state\n      let (time, j, ell) := event\n      let forward := U j time previous\n      let backward := U ell time previous\n      (time, forward ket, backward bra,\n        product * inner ℂ (backward bathVector) (forward bathVector))\n    let markovian : Prop :=\n      ∀ history : List (ℝ × Fin d × Fin d), ordered (history.map Prod.fst) →\n        let (_, ket, bra, product) := history.foldl tensorStep starts\n        inner ℂ bra ket = product\n    let projector : Fin d → Fin d → Fin d → ℂ := fun outcome i j =>\n      measurement.val i outcome * star (measurement.val j outcome)\n    let measureStep := fun (state : ℝ × (Fin d → Bath)) (event : ℝ × Fin d) =>\n      let (previous, components) := state\n      let (time, outcome) := event\n      (time, fun i : Fin d => Finset.univ.sum (fun j : Fin d =>\n        projector outcome i j • U j time previous (components j)))\n    let probability : List (ℝ × Fin d) → ℝ := fun history =>\n      Finset.univ.sum (fun start : Fin d =>\n        let initial : Fin d → Bath := fun j => if j = start then bathVector else 0\n        let components := (history.foldl measureStep (t0, initial)).2\n        weights start * Finset.univ.sum (fun j : Fin d => ‖components j‖ ^ 2))\n    let classical : Prop :=\n      ∀ (before after : List (ℝ × Fin d)) (time : ℝ),\n        ordered (before.map Prod.fst ++ [time] ++ after.map Prod.fst) →\n        Finset.univ.sum (fun outcome : Fin d =>\n          probability (before ++ [(time, outcome)] ++ after)) =\n          probability (before ++ after)\n    let timeDependent : Prop :=\n      ∃ first second : List (ℝ × Fin d),\n        ordered (first.map Prod.fst) ∧ ordered (second.map Prod.fst) ∧\n        first.map Prod.snd = second.map Prod.snd ∧ probability first ≠ probability second\n    ‖bathVector‖ = 1 →\n    (∀ j, 0 ≤ weights j) → Finset.univ.sum weights = 1 →\n    (∀ (j : Fin d) (v : Bath), ContinuousOn (fun ts : ℝ × ℝ => U j ts.1 ts.2 v)\n      {ts | t0 ≤ ts.2 ∧ ts.2 ≤ ts.1}) →\n    (∀ (j : Fin d) (t : ℝ) (v : Bath), t0 ≤ t → U j t t v = v) →\n    (∀ (j : Fin d) (r s t : ℝ) (v : Bath), t0 ≤ r → r ≤ s → s ≤ t →\n      U j t r v = U j t s (U j s r v)) →\n    markovian → classical → timeDependent →\n    ∃ (rowPhase columnPhase : Fin d → ℝ) (relabel : Equiv.Perm (Fin d)),\n      ∀ j x,\n        measurement.val j x =\n          (1 / (Real.sqrt (d : ℝ) : ℂ)) *\n            Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ)) ^\n              (j.val * (relabel x).val) *\n            Complex.exp (Complex.I * (rowPhase j : ℂ)) *\n            Complex.exp (Complex.I * (columnPhase x : ℂ))\n",
+    "state": "preparing",
+    "target_digest": "7ee64eaf7f7d62221ee6dcd838c935c7e786e26c0f4f5e54ebc29432a732307b"
+  },
+  "target_id": "proposition"
+}
