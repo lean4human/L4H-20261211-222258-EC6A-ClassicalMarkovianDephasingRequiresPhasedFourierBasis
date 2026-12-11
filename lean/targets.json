@@ -24,6 +24,30 @@
           "value": "该猜想询问，对于真实时变的马尔可夫纯退相干过程，删除任意干预时的概率一致性是否强制采用指定的测量族。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial time, repeated times, singleton schedules, empty reduced histories, zero diagonal weights and the maximally mixed diagonal preparation are all represented.",
+        "correspondence": {
+          "conclusion": "The specified measurement is in the phase-modified Fourier family of the ordered dephasing basis, with outcome relabelling and freedom of overall phase for each measurement vector.",
+          "correspondence": "The Lean target uses finite system coordinates, a unitary matrix of measurement vectors and a purified bath. Chronological list folds represent the tensor factors and the joint Lüders probabilities. The consequent compares each coefficient with the Fourier formula.",
+          "definitions": "Equations Two and Three define the joint Lüders law and intervention deletion. Equations Nine, Ten and Fourteen give the controlled blocks and tensor regression. Equation Thirty-Two specifies the Fourier family.",
+          "hypotheses": "Fix each finite system of dimension at least three, a diagonal system state and an initially uncorrelated bath. Use a fixed rank one measurement, strongly continuous unitary blocks, all-order tensor factorization, all-order deletion consistency and genuine time dependence.",
+          "reviewer": "site-review-cuT6oVxZWjA7pwnbdXKXZ58Lq0-ZW9ZgaeKJic1Bs4w",
+          "scope": "The source conjecture is read at the propagator level contemplated in the first footnote on page two. This includes the autonomous block Hamiltonian setting used in Sections Two and Four. The source attribution is the Markovian necessity sentence on page seventeen.",
+          "source_statement": "The conclusions on page seventeen explicitly conjecture the qudit analogue of the necessary choice of the unbiased family in Equation Thirty-Two in the genuinely time-dependent and fully classical Markovian case."
+        },
+        "dependencies": "The target imports Mathlib. Mathematical correspondence uses the ordered block propagation law, preservation of joint traces under bath purification, and the rotational phase and relabelling freedom of rank one projectors.",
+        "domains": "The system dimension is finite and at least three. The bath may be infinite dimensional. Each admissible initial time, diagonal system state, environment density operator, and fixed rank one projective measurement is covered.",
+        "evidence": {
+          "audit_sha256": "f7b371b642b808c4afb11f35caadb3db74b59c231ecc670cb77c0d2842567a58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e5e6fd681b095b74fc51e52231a99914c422e14f0748cfe202e6e39834737987"
+        },
+        "nonvacuity": "The hypotheses admit the simple necessary boundary checks of the source law and preserve its physical bath class. The paper identifies settings for full tensor regression and gives a conditional full-classicality result with time dependence visible in its two-time law.",
+        "preparer": "site-publication-3217f90b995d82b8ecd2edc6b048610b8580648d",
+        "reviewer": "site-review-cuT6oVxZWjA7pwnbdXKXZ58Lq0-ZW9ZgaeKJic1Bs4w",
+        "source_sha256": "8123efb9baabcdc2afbc1401850a7691d9f7f189f015d7d58be3a9c99894fa2a",
+        "target_digest": "7ee64eaf7f7d62221ee6dcd838c935c7e786e26c0f4f5e54ebc29432a732307b"
+      },
       "source": {
         "authors": [
           "Davide Lonigro",
@@ -35,7 +59,7 @@
         "revision": "3217f90b995d82b8ecd2edc6b048610b8580648d",
         "sha256": "8123efb9baabcdc2afbc1401850a7691d9f7f189f015d7d58be3a9c99894fa2a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7ee64eaf7f7d62221ee6dcd838c935c7e786e26c0f4f5e54ebc29432a732307b"
     }
   }
