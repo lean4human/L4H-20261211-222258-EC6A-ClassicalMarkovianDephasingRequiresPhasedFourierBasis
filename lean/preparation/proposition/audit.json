@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound includes dimension three and leaves the separately discussed qubit case to the source discussion.",
+      "clause": "protocol-domain",
+      "conclusion": "The basis asserted in the consequent is the basis of the same measurement used to generate the joint probabilities.",
+      "definitions": "The standard coordinates indexed by the finite type represent the given ordered orthonormal dephasing basis, and columns of the unitary matrix represent the measurement vectors.",
+      "dependencies": "The coordinate description uses a finite natural index type, complex Hilbert space structure and the finite unitary matrix group from Mathlib.",
+      "hypotheses": "The dimension is at least three and the system has a fixed rank one projective measurement, with the bath and initial state fixed when the laws are evaluated.",
+      "nonvacuity": "Every admitted finite dimension has orthonormal measurement bases, and universal quantification ranges over each such choice before the statistical conditions are imposed.",
+      "quantifiers": "Dimension and each preparation and measurement protocol are universally quantified. The measurement is fixed across all intervention positions.",
+      "scope_and_credit": "The dimension and the rank one setting come from the opening of Section Three subsection Two and the qudit statement in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights, pure diagonal system states and the uniformly weighted maximally mixed system state are admitted.",
+      "clause": "initial-product-state",
+      "conclusion": "The probability and tensor folds both take their initial bath components from the one fixed bath preparation.",
+      "definitions": "A trace one positive bath density operator is represented by a unit purification. The weights are the diagonal entries of the initial system density operator.",
+      "dependencies": "Purifying the bath and tensoring every block operator with the identity on the ancilla preserves both the joint probabilities and all environment traces.",
+      "hypotheses": "The initial state is a product between the system and the retained bath, with a diagonal positive system state of trace one.",
+      "nonvacuity": "The normalization constraints give empty-history probability one and retain ordinary bath states, including vacuum vector states.",
+      "quantifiers": "For each bath, the normalized bath vector and each probability vector of system weights are universal inputs to the implication.",
+      "scope_and_credit": "The product preparation follows page two and Equation Nine with its continuation on page five. Section Five explicitly recalls diagonal physical system preparations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal time hypothesis gives unit evolution on intervals of length zero. The initial time is included in the ordered domain.",
+      "clause": "controlled-dynamics",
+      "conclusion": "The same controlled dynamics advances each retained bath component between successive interventions.",
+      "definitions": "The block unitary acts on the environment component with its matching dephasing basis index. A surjective complex linear isometry represents a bath unitary.",
+      "dependencies": "The ordered block formulation uses the controlled Hamiltonian in Equation Nine and the unitary left and adjoint right actions in Equation Ten.",
+      "hypotheses": "Strong continuity is evaluated on vectors over the ordered time domain. The blocks satisfy identity and composition on that domain.",
+      "nonvacuity": "Self-adjoint block Hamiltonians generate strongly continuous unitary groups, whose ordered restrictions meet the three propagation properties.",
+      "quantifiers": "Each block, each bath vector and each ordered pair or triple of times based at the initial time are covered by the propagation hypotheses.",
+      "scope_and_credit": "The two-parameter propagator is the reading suggested by the first footnote on page two. The autonomous Hamiltonian presentation in Sections Two and Four is included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty history there is no update. Normalization of the bath vector and sum of the weights give probability one.",
+      "clause": "joint-luders-law",
+      "conclusion": "The weighted squared norm is the trace of the updated joint density operator, by linearity over the diagonal system mixture and purification of the bath.",
+      "definitions": "A complex matrix column times its conjugate transpose defines each projector. The component update applies the bath blocks before this measurement.",
+      "dependencies": "The trace identity on a pure joint branch and the orthogonal system-coordinate decomposition turn the retained-bath Lüders recursion into the finite vector fold.",
+      "hypotheses": "The component expression starts in a basis branch with the prepared bath vector and uses the same rank one projectors and the same bath at each step.",
+      "nonvacuity": "For any prescribed schedule the projectors of a unitary basis resolve the identity. Their summed Born probabilities are normalized at each step.",
+      "quantifiers": "The probability accepts arbitrary finite histories of paired times and outcomes. All subsequent statistical predicates use histories in chronological order.",
+      "scope_and_credit": "This is the sequential sharp-measurement law in Equation Two on page two. The paper discusses a reset protocol separately on page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton equality repeats its sole factor. The extra empty-list equality holds by unit norm, and equal times contribute identity blocks.",
+      "clause": "tensor-markovianity",
+      "conclusion": "With the inner product linear in its second entry, the fold gives the displayed sequence of forward factors and adjoints in the trace.",
+      "definitions": "The tensor fold propagates the two bath vectors forward in chronological order and multiplies the one-interval overlaps of the original bath vector.",
+      "dependencies": "The identity between a trace against a pure density operator and an inner product survives purification and yields Equation Fourteen from Equation Ten.",
+      "hypotheses": "The Markovian hypothesis equates the overlap of the final propagated pair to the product of the two-time bath overlaps, for the same initial bath state.",
+      "nonvacuity": "Page six cites a physical model satisfying the full tensor hierarchy. The clause places this condition on the environment and dynamics for each tested protocol.",
+      "quantifiers": "For every order and every ordered time history, both dephasing index paths can be chosen independently across all positions.",
+      "scope_and_credit": "Proposition Two dot One identifies the regression condition through all tensor orders. The factor law in Equation Fifteen is a consequence used in the proof comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty prefix or suffix covers the first or last position. If both are empty the identity expresses normalization of the one-time law.",
+      "clause": "deletion-consistency",
+      "conclusion": "The two sides are exactly the marginal of the full joint law and the joint law for the reduced schedule in Equation Three.",
+      "definitions": "The sum varies the outcome at the inserted time. Joining the prefix and suffix runs the evolution without that intervention.",
+      "dependencies": "This predicate uses the retained-bath joint probabilities and the complete fixed outcome set to express removal of the whole intervention.",
+      "hypotheses": "The orderedness test is on the schedule before deletion and ensures the shortened history is ordered as well.",
+      "nonvacuity": "The source gives sufficient conditions for deletion consistency in Proposition Four dot Two and describes the condition for classicality at arbitrary order.",
+      "quantifiers": "The prefix and suffix range over arbitrary finite histories, so the inserted measurement ranges over every position of every nonempty schedule.",
+      "scope_and_credit": "Classicality is the requirement in Section One for all orders. Section Four applies it with dephasing-tensor Markovianity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty schedules and identical schedules give equal probabilities. Changes of the outcome list alone cannot witness genuine time dependence.",
+      "clause": "genuine-time-dependence",
+      "conclusion": "The necessity implication is required for protocols whose measured laws vary when the schedule varies.",
+      "definitions": "Genuine time dependence is the inequality between two probabilities for a single protocol and one fixed outcome sequence.",
+      "dependencies": "The test uses the joint law of Equation Two and compares its values while the outcomes and all other protocol data are fixed.",
+      "hypotheses": "Both schedules are ordered after the same initial time, and the preparation, measurement and block dynamics are shared.",
+      "nonvacuity": "The hypothesis excludes time-constant measurements of the dephasing basis, as discussed in the source. The two-time formula in Section Four shows the dependence on dephasing factors.",
+      "quantifiers": "There are two histories with the same full outcome list and hence the same order, with possibly different ordered time coordinates.",
+      "scope_and_credit": "The genuinely time-dependent qualification is explicit in the Markovian conjecture paragraph in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every outcome may be relabelled by the single permutation, and a common coefficient phase can be absorbed into the phase choices.",
+      "clause": "fourier-necessity",
+      "conclusion": "The normalization, Fourier power, coordinate phase and outcome phase give equality of all coefficients in the original ordered dephasing basis.",
+      "definitions": "The shared dephasing-coordinate phase and the positive Fourier root produce the family in Equation Thirty-Two. The outcome phase is the free representative of its projector.",
+      "dependencies": "The dependent order of phase and permutation choices and the coefficient equality use the root and phases of Equation Thirty-Two and the rank one projector freedom stated there.",
+      "hypotheses": "Tensor Markovianity, all-order deletion consistency and genuine time dependence jointly imply the claimed membership for a diagonal preparation.",
+      "nonvacuity": "The equality specifies all matrix entries of one fixed measurement and is a stronger requirement than having equal squared overlaps.",
+      "quantifiers": "The two real phase functions and one permutation are existential choices for the entire measurement. The matrix equality then holds for every pair of indices.",
+      "scope_and_credit": "Page seventeen conjectures necessity for qudits. Proposition Four dot Two gives sufficiency with a common real off-diagonal dephasing factor.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e5e6fd681b095b74fc51e52231a99914c422e14f0748cfe202e6e39834737987",
+  "repository": "lean4human/L4H-20261211-222258-EC6A-ClassicalMarkovianDephasingRequiresPhasedFourierBasis",
+  "reviewer_operation": "site-review-cuT6oVxZWjA7pwnbdXKXZ58Lq0-ZW9ZgaeKJic1Bs4w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The conclusion on page seventeen supplies the necessity direction for qudits and explicitly points to the family in Equation Thirty-Two. The audited clauses connect the general setup and product preparation on pages two and five, the rank one setting and Fourier family on page nine, the joint law and consistency in Equations Two and Three, the controlled dynamics and full tensor regression in Equations Nine through Fourteen, and the diagonal-state context and qualified sufficiency in Sections Four and Five. The frozen manuscript and the target use the same protocol, hypotheses and conclusion, down to the positions of all interventions and the representative freedom of the projectors.",
+  "source_digest": "8123efb9baabcdc2afbc1401850a7691d9f7f189f015d7d58be3a9c99894fa2a",
+  "target_id": "proposition"
+}
