@@ -32,11 +32,11 @@
         "locator": "Section Five, page seventeen, the paragraph beginning These results reveal a key difference between Markovian and non-Markovian dephasing processes, through the sentence conjecturing necessity in the qudit case.",
         "path": "README.md",
         "prior_credit": "Lonigro and Chruściński posed the qudit necessity conjecture. Their Proposition Four dot Two proves classicality for the stated Fourier measurements under an additional common real dephasing factor condition.",
-        "revision": "3217f90b995d82b8ecd2edc6b048610b8580648d",
-        "sha256": "8123efb9baabcdc2afbc1401850a7691d9f7f189f015d7d58be3a9c99894fa2a"
+        "revision": "0147297f7091a3ab136681751b42d3f0b73f4814",
+        "sha256": "35ffd1c6c95439cf6d0339f920361b3bd8dd0aa1202251a74b85fd48f51261f4"
       },
       "state": "preparing",
-      "target_digest": "7ee64eaf7f7d62221ee6dcd838c935c7e786e26c0f4f5e54ebc29432a732307b"
+      "target_digest": "b329389b48e5c42a8031a1430c458b85a8e498d53dee9c8c23e2e67edcf355ff"
     }
   }
 }
