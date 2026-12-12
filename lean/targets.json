@@ -24,6 +24,30 @@
           "value": "该猜想询问，对于真实时变的马尔可夫纯退相干过程，删除任意干预时的概率一致性是否强制采用指定的测量族。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal times are allowed and use identity evolution. The probability of the empty history is one and the empty tensor history reduces to unit bath norm. Zero weights and the maximally mixed system state are included.",
+        "correspondence": {
+          "conclusion": "One choice of real row and column phases and one permutation describe every entry of the measurement matrix as a phase-modified Fourier coefficient.",
+          "correspondence": "The bath density is represented by its square root as a unit Hilbert–Schmidt vector. Left multiplication lifts each bath block and preserves both traced tensor histories and Lüders probabilities. Ordered lists enumerate all schedules, outcomes and deletion positions.",
+          "definitions": "Sections One and Two give the retained-bath joint law, deletion consistency and all-order dephasing tensor factorization. The second subsection of Section Three defines the Fourier family in the ordered dephasing basis.",
+          "hypotheses": "The fixed protocol has dimension at least three, a normalized product preparation with diagonal system weights, strongly continuous controlled unitary evolution, a fixed rank-one measurement, tensor Markovianity, all-order deletion consistency and genuine time dependence.",
+          "reviewer": "site-review-0ir_sld98YOmNMdix23IjatRchGxi4pQIBR7ca9pHLs",
+          "scope": "The implication asserts necessity for the Fourier family in the stated ordered basis. The authors pose separate two-classical and non-Markovian questions. Their Fourier sufficiency proposition uses a common real factor hypothesis.",
+          "source_statement": "On printed page seventeen of their second arXiv version, Lonigro and Chruściński conjecture that the Fourier measurement choice is necessary for genuinely time-dependent, fully classical Markovian qudit dephasing. The authors recall the diagonal physical preparation on the same page."
+        },
+        "dependencies": "The target imports Mathlib and uses its real ordering, finite sums, complete complex inner-product spaces, linear isometry equivalences, matrix unitarity and complex exponentials.",
+        "domains": "Finite coordinates index the ordered dephasing and measurement bases. The bath is a complete complex inner-product space. The times, weights and phases are real, while the coefficients and tensor entries are complex.",
+        "evidence": {
+          "audit_sha256": "6c8acfae246d99363896c8cfdc5316958463d763daddeadfbfdb0fb237ffd9dd",
+          "owner_pull_request": 2,
+          "proposal_sha256": "124087c0c6e5ece497a7b1313f1379e5ef21024cc4f4ce5be96f9a1359c5f1be"
+        },
+        "nonvacuity": "The definitions admit ordinary unitary measurement bases and normalized diagonal preparations. The paper discusses models obeying tensor Markovianity and gives an all-order Fourier sufficiency result under its bath factor condition. Genuine dependence tests distinct probabilities for a fixed outcome string.",
+        "preparer": "site-publication-0147297f7091a3ab136681751b42d3f0b73f4814",
+        "reviewer": "site-review-0ir_sld98YOmNMdix23IjatRchGxi4pQIBR7ca9pHLs",
+        "source_sha256": "35ffd1c6c95439cf6d0339f920361b3bd8dd0aa1202251a74b85fd48f51261f4",
+        "target_digest": "b329389b48e5c42a8031a1430c458b85a8e498d53dee9c8c23e2e67edcf355ff"
+      },
       "source": {
         "authors": [
           "Davide Lonigro",
@@ -35,7 +59,7 @@
         "revision": "0147297f7091a3ab136681751b42d3f0b73f4814",
         "sha256": "35ffd1c6c95439cf6d0339f920361b3bd8dd0aa1202251a74b85fd48f51261f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b329389b48e5c42a8031a1430c458b85a8e498d53dee9c8c23e2e67edcf355ff"
     }
   }
