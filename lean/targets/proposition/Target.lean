@@ -5,7 +5,7 @@ def wishpool_target_prop : Prop :=
   ∀ (Bath : Type) [NormedAddCommGroup Bath] [InnerProductSpace ℂ Bath]
     [CompleteSpace Bath]
     (bathVector : Bath)
-    (U : Fin d → ℝ → ℝ → LinearIsometryEquiv ℂ Bath Bath)
+    (U : Fin d → ℝ → ℝ → LinearIsometryEquiv (RingHom.id ℂ) Bath Bath)
     (weights : Fin d → ℝ) (measurement : Matrix.unitaryGroup (Fin d) ℂ) (t0 : ℝ),
     let ordered : List ℝ → Prop := fun times =>
       (t0 :: times).Pairwise (fun earlier later => earlier ≤ later)

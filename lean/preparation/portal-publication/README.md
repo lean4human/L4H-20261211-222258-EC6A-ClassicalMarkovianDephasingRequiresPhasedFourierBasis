@@ -51,3 +51,26 @@ The portal freezes the statement below and registers the exact [Lean target](../
     $$
     
     All-order classicality means that for every nonempty ordered schedule, every measurement position and all remaining outcomes, summing $P_n$ over the outcome at that position equals the probability with the entire intervention at that position deleted. The empty history has probability one. Genuine time dependence means that some two ordered time schedules at the same order, for the same outcome sequence, give different probabilities.
+
+## Source attribution
+
+Authors: Davide Lonigro, Dariusz Chruściński
+
+Location: Section Five, page seventeen, the paragraph beginning These results reveal a key difference between Markovian and non-Markovian dephasing processes, through the sentence conjecturing necessity in the qudit case.
+
+Lonigro and Chruściński posed the qudit necessity conjecture. Their Proposition Four dot Two proves classicality for the stated Fourier measurements under an additional common real dephasing factor condition.
+
+Previous manuscript commit: `3217f90b995d82b8ecd2edc6b048610b8580648d`
+
+## 中文题面
+
+对任意有限系统维数 $d\ge 3$，考虑纯退相干协议。固定有序的退相干正交归一基 $\{\lvert e_j\rangle\}_{j=0}^{d-1}$，取在该基下对角的系统初态，并在每次干预时使用同一个秩一投影测量 $\{\lvert m_x\rangle\langle m_x\rvert\}_{x=0}^{d-1}$。设过程满足下文退相干张量意义下的马尔可夫性，且联合测量统计在任意阶都满足柯尔莫哥洛夫一致性，并且确实随时间变化。
+
+测量是否必须属于第三十二式的带相位傅里叶族？等价地，是否必存在实相位 $\varphi_j,\theta_x$ 和结果排列 $\pi$，使下式对每个 $x$ 都成立？
+$$
+\lvert m_x\rangle
+=\frac{e^{i\theta_x}}{\sqrt d}\sum_{j=0}^{d-1}\omega^{j\pi(x)}e^{i\varphi_j}\lvert e_j\rangle,
+\qquad
+\omega=e^{2\pi i/d} .
+$$
+其中 $\theta_x$ 和 $\pi$ 允许为同一组投影选择整体相位和结果标号。
