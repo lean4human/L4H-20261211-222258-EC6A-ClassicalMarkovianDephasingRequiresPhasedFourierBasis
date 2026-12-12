@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three is included. The qubit case has separate treatment in the paper. The system and bath may have different dimensions.",
+      "clause": "protocol-domain",
+      "conclusion": "The consequent constrains the same fixed measurement that enters every intervention of the quantified protocol.",
+      "definitions": "The fixed ordered dephasing basis gives the system coordinates. Columns of the unitary matrix give the ordered orthonormal measurement vectors.",
+      "dependencies": "The finite coordinate type and complex unitary matrix encode completeness of the measurement. The bath structures supply the norm and inner product.",
+      "hypotheses": "The dimension is a natural number of at least three and the bath is a complete complex inner-product space.",
+      "nonvacuity": "Identity and Fourier matrices give concrete choices of unitary measurement in every admitted system dimension.",
+      "quantifiers": "The dimension, bath, vector, propagators, weights, measurement and initial time are universally bound before any statistical hypothesis.",
+      "scope_and_credit": "Section Three sets the ordered rank-one setting and Section Five poses the original qudit conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Concentrated, vanishing and equal weights are permitted. The bath construction covers densities of finite or infinite rank.",
+      "clause": "initial-product-state",
+      "conclusion": "Each initial coordinate branch is a product of its system coordinate and bath vector. Summing branches by the weights reproduces the density product law.",
+      "definitions": "The positive square root of a bath density is a unit Hilbert–Schmidt vector. A unit vector conversely gives a rank-one bath density.",
+      "dependencies": "The density square root has squared Hilbert–Schmidt norm equal to the density trace. The Lean branch mixture uses real finite sums.",
+      "hypotheses": "The vector has norm one. The weights are nonnegative and have sum one, giving the diagonal system density.",
+      "nonvacuity": "Any probability vector and any unit bath vector give normalized preparation and empty-history mass one.",
+      "quantifiers": "A single bath preparation and one family of system weights are chosen universally for the protocol and held fixed across all histories.",
+      "scope_and_credit": "The opening setup uses a product state. Section Four and the Section Five recap require a physical initial system state diagonal in the dephasing basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An interval of zero length is allowed and its block acts as the identity. The displayed Hamiltonian law gives the time-independent case.",
+      "clause": "controlled-dynamics",
+      "conclusion": "The block labeled by the input coordinate evolves that bath component before each measurement. This is controlled evolution on the joint space.",
+      "definitions": "An onto complex-linear isometry is a unitary bath map. The identity ring homomorphism gives the ordinary complex scalar action.",
+      "dependencies": "Left multiplication lifts the unitary maps to Hilbert–Schmidt operators. Finite-rank approximation and the uniform bound on unitary operators preserve strong continuity.",
+      "hypotheses": "Pointwise continuity in the bath vector gives joint strong continuity in the two time variables. Equal-time identity and composition are required on the ordered domain.",
+      "nonvacuity": "The strongly continuous unitary group of a self-adjoint block Hamiltonian satisfies the required laws on restriction to ordered times.",
+      "quantifiers": "The laws hold for each bath block, every vector and all ordered time pairs or triples from the initial time onward.",
+      "scope_and_credit": "Section Two uses block Hamiltonians and unitary propagators. The first footnote also allows inhomogeneous unitary dynamics.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no measurement the fold preserves the initial vector and total mass is one. At repeated times the block evolution is the identity.",
+      "clause": "joint-luders-law",
+      "conclusion": "The weighted sum of branch squared norms equals the Lüders trace. The selected joint branch feeds directly into the next intervention.",
+      "definitions": "A projector matrix entry is the product of a measurement-column coefficient with the conjugate of the other coefficient. The projector follows the controlled bath evolution.",
+      "dependencies": "Finite matrix sums express the projection and the Hilbert–Schmidt norm of the final joint branch recovers its traced weight.",
+      "hypotheses": "The same bath components, normalized initial bath vector, diagonal weights and fixed unitary measurement are used throughout the fold.",
+      "nonvacuity": "The orthonormal measurement columns give projections resolving the identity, so summing over the next outcome preserves total branch mass.",
+      "quantifiers": "The probability fold covers every number of measurements, every ordered schedule and every outcome sequence for each initial branch.",
+      "scope_and_credit": "Section One, Equation Two, applies a sharp projector to the system while the bath is retained throughout the multitime probability law.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality for zero events reduces to unit squared norm. For one event both sides use the same inner product, and equal-time factors are one.",
+      "clause": "tensor-markovianity",
+      "conclusion": "The completed histories have inner product equal to the product of single-interval inner products. The trace representation gives exactly Equation Fourteen.",
+      "definitions": "The forward and backward histories are ordered products of their respective blocks acting on the common initial vector. The first inner-product argument is conjugate linear.",
+      "dependencies": "The Hilbert–Schmidt inner product of the lifted histories equals the trace of the forward product, density and adjoint backward product in that order.",
+      "hypotheses": "Each single-interval inner product uses the original normalized bath vector even though the whole-history vectors continue through all earlier intervals.",
+      "nonvacuity": "Identity block evolution satisfies every factorization condition. Section Two also discusses Markovian models with nontrivial dephasing.",
+      "quantifiers": "The equation is required for all finite ordered histories with an arbitrary, independently selected ket and bra block index at each interval.",
+      "scope_and_credit": "Section Two, Proposition Two dot One, provides the full regression factorization used by the authors in their Markovian setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty segments cover first and last deletions. A singleton deletion leaves the empty history, whose probability equals one.",
+      "clause": "deletion-consistency",
+      "conclusion": "The sum over the inserted outcome equals the probability after removing the entire intervention, with every other outcome and time retained.",
+      "definitions": "The two lists and an inserted time encode the full schedule. Evaluating the shorter list recomputes free evolution across the deleted intervention.",
+      "dependencies": "The complete finite outcome set is summed over, using the same retained-bath probability fold for the extended and shortened histories.",
+      "hypotheses": "The concatenated schedule must be nondecreasing from the initial time. Every deletion position of a nonempty ordered history admits this split.",
+      "nonvacuity": "Proposition Four dot Two proves all-order consistency for the Fourier family under its stated additional condition on the bath factors.",
+      "quantifiers": "For every initial and final list of retained outcomes and every ordered insertion time, the sum ranges over all outcomes at the inserted position.",
+      "scope_and_credit": "Equation Three in Section One requires consistency for every deletion at every order in the conjecture’s classicality premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty lists or identical full histories cannot witness this inequality since both evaluations then give the same probability.",
+      "clause": "genuine-time-dependence",
+      "conclusion": "The unequal joint probabilities witness genuine time dependence, with no change in the outcome sequence under comparison.",
+      "definitions": "Equality of outcome lists fixes their length and order, leaving the schedules as the only source of a probability difference.",
+      "dependencies": "The list of second projections fixes the outcomes while the common probability function takes the full timed history.",
+      "hypotheses": "Both schedules are ordered from the same initial time and the probabilities use identical bath, preparation and measurement data.",
+      "nonvacuity": "Section Four exhibits the dependence of two-time probabilities on the dephasing factor. The condition can witness dependence at any measurement order.",
+      "quantifiers": "The existential condition compares two ordered histories for one fixed protocol and one complete sequence of outcome labels.",
+      "scope_and_credit": "The original authors qualify their page seventeen conjecture by genuine time dependence, thereby excluding constant statistics of compatible measurements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices range from zero through one less than the dimension. The positive dimension ensures that the square root and Fourier root expressions are defined.",
+      "clause": "fourier-necessity",
+      "conclusion": "The resulting matrix columns are the vectors of Equation Thirty-Two up to individual overall phases and outcome relabeling.",
+      "definitions": "Each coefficient has the reciprocal square root normalization, the positive Fourier root raised to the product of the two indices, and the two unit phase factors.",
+      "dependencies": "The fixed ordered coordinates define the natural-number power and complex exponentials supply the root of unity and both phase factors.",
+      "hypotheses": "Tensor Markovianity, all-order deletion consistency and genuine time dependence are conjunctive requirements expressed by successive implications.",
+      "nonvacuity": "The Fourier vectors are an orthonormal basis. Arbitrary row phases preserve orthonormality and uniform overlap, and column phases preserve each selected projector.",
+      "quantifiers": "A single selection of the row phases, column phases and outcome permutation works for every row and column once all antecedents hold.",
+      "scope_and_credit": "The necessity direction comes from the original conjecture in Section Five. Proposition Four dot Two supplies the separate conditional sufficiency result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "124087c0c6e5ece497a7b1313f1379e5ef21024cc4f4ce5be96f9a1359c5f1be",
+  "repository": "lean4human/L4H-20261211-222258-EC6A-ClassicalMarkovianDephasingRequiresPhasedFourierBasis",
+  "reviewer_operation": "site-review-0ir_sld98YOmNMdix23IjatRchGxi4pQIBR7ca9pHLs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source expresses the original authors’ Markovian qudit conjecture on printed page seventeen. The eight clauses cover the full protocol, product preparation, controlled dynamics, retained-bath joint law, tensor factorization, deletion consistency, time dependence and necessity of the Fourier family. The Hilbert–Schmidt correspondence preserves all probabilities and tensor entries. The authors’ two-classical and non-Markovian questions have separate source statements. Their Proposition Four dot Two is credited for sufficiency under its additional common real factor hypothesis.",
+  "source_digest": "35ffd1c6c95439cf6d0339f920361b3bd8dd0aa1202251a74b85fd48f51261f4",
+  "target_id": "proposition"
+}
